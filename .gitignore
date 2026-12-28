@@ -1,0 +1,13 @@
+# Flatpak Builder build state and compiled staging tree
+/.flatpak-builder/
+/build-dir/
+/build/
+
+# Flatpak export repository and locally installed build dependencies
+/repo/
+/.flatpak-data/
+/.flatpak-config/
+/.flatpak-cache/
+
+# Local build logs
+/*.log

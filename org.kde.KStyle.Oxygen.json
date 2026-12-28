@@ -1,0 +1,38 @@
+{
+  "id": "org.kde.KStyle.Oxygen",
+  "branch": "6.11",
+  "runtime": "org.kde.Platform",
+  "runtime-version": "6.11",
+  "sdk": "org.kde.Sdk",
+  "build-extension": true,
+  "separate-locales": false,
+  "build-options": {
+    "prefix": "/usr/share/runtime/lib/plugins/Oxygen"
+  },
+  "modules": [
+    {
+      "name": "oxygen",
+      "buildsystem": "cmake-ninja",
+      "config-opts": [
+        "-DBUILD_QT5=OFF",
+        "-DBUILD_QT6=ON",
+        "-DBUILD_TESTING=OFF",
+        "-DKDE_INSTALL_QTPLUGINDIR=.",
+        "-DKDE_INSTALL_LIBDIR=lib"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/KDE/oxygen.git",
+          "tag": "v6.8.4",
+          "commit": "953a891ff8b14efcd26d6fe5b30563459134cca9"
+        },
+        {
+          "type": "patch",
+          "path": "oxygen-flatpak-minimal.patch",
+          "strip-components": 1
+        }
+      ]
+    }
+  ]
+}

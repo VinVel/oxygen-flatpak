@@ -1,0 +1,13 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -117 +116,0 @@
+-    find_package(Plasma ${PROJECT_DEP_VERSION} REQUIRED)
+@@ -131,8 +129,0 @@
+-    add_subdirectory(color-schemes)
+-    add_subdirectory(cursors)
+-    add_subdirectory(desktoptheme)
+-    add_subdirectory(kdecoration)
+-    add_subdirectory(lookandfeel)
+-    add_subdirectory(wallpapers)
+-
+-    ki18n_install(po)
