@@ -1,0 +1,30 @@
+{
+  "id": "org.freedesktop.Platform.Icontheme.Oxygen",
+  "branch": "1.0",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "build-extension": true,
+  "separate-locales": false,
+  "build-options": {
+    "prefix": "/usr/share/runtime/share/icons/oxygen"
+  },
+  "modules": [
+    {
+      "name": "oxygen-icons",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -d ${FLATPAK_DEST}",
+        "cp -a 8x8 16x16 22x22 32x32 48x48 64x64 128x128 256x256 applets simbolicActions index.theme icon-settings.json ${FLATPAK_DEST}/"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://download.kde.org/stable/frameworks/6.33/oxygen-icons-6.33.0.tar.xz",
+          "sha256": "420242cf255cd7e0bfbdc78abdbb63ecc14c36aa16d9c3241968ac10803ddb91",
+          "strip-components": 1
+        }
+      ]
+    }
+  ]
+}

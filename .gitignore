@@ -1,6 +1,7 @@
 # Flatpak Builder build state and compiled staging tree
 /.flatpak-builder/
 /build-dir/
+/icon-build-dir/
 /build/
 
 # Flatpak export repository and locally installed build dependencies

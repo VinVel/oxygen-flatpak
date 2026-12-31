@@ -1,9 +1,12 @@
-# Oxygen Qt style Flatpak extension
+# Oxygen Qt style and icon Flatpak extensions
 
-This project builds the Qt 6 Oxygen widget style as an extension for
-`org.kde.Platform//6.11`. The manifest is pinned to Oxygen 6.8.4. A small patch
-omits Plasma workspace components that the KDE application runtime does not ship;
-the widget style and its helper library build against the SDK.
+This project builds two Flatpak extensions: the Qt 6 Oxygen widget style for
+`org.kde.Platform//6.11`, and the Oxygen icon theme for the Freedesktop Platform
+25.08 runtime used by KDE Platform 6.11. The style manifest is pinned to Oxygen
+6.8.4. A small patch omits Plasma workspace components that the KDE application
+runtime does not ship; the widget style and its helper library build against the
+SDK. The icon extension is pinned to Oxygen Icons 6.33.0 and installs the theme
+under the lowercase `oxygen` name used by Plasma settings.
 
 ## Recreate the Distrobox
 
@@ -52,6 +55,9 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 flatpak-builder --disable-rofiles-fuse --user --install-deps-from=flathub \
   --repo="$PWD/repo" --force-clean "$PWD/build-dir" \
   "$PWD/org.kde.KStyle.Oxygen.json"
+flatpak-builder --disable-rofiles-fuse --user --install-deps-from=flathub \
+  --repo="$PWD/repo" --force-clean "$PWD/icon-build-dir" \
+  "$PWD/org.freedesktop.Platform.Icontheme.Oxygen.json"
 ```
 
 `--disable-rofiles-fuse` is needed when building inside this Distrobox because the
@@ -65,6 +71,7 @@ extension in your normal user Flatpak installation, run these commands on the ho
 ```sh
 flatpak remote-add --user --no-gpg-verify oxygen-local ./repo
 flatpak install --user oxygen-local org.kde.KStyle.Oxygen//6.11
+flatpak install --user oxygen-local org.freedesktop.Platform.Icontheme.Oxygen//1.0
 flatpak override --user --env=QT_STYLE_OVERRIDE=Oxygen application.of.choice
 ```
 
@@ -73,6 +80,7 @@ If your application of choice is installed system-wide and does not see the user
 ```sh
 sudo flatpak remote-add --system --no-gpg-verify oxygen-local ./repo
 sudo flatpak install --system oxygen-local org.kde.KStyle.Oxygen//6.11
+sudo flatpak install --system oxygen-local org.freedesktop.Platform.Icontheme.Oxygen//1.0
 sudo flatpak override --system --env=QT_STYLE_OVERRIDE=Oxygen application.of.choice
 ```
 
